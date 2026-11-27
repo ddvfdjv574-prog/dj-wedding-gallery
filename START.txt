@@ -1,0 +1,10 @@
+Öppna Terminal i mappen. Kör:
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export SECRET_KEY=$(python -c 'import secrets; print(secrets.token_hex(32))')
+export GUEST_PASSWORD='byt-till-gastlosenord'
+export ADMIN_PASSWORD='byt-till-annat-adminlosenord'
+python app.py
+Öppna http://127.0.0.1:8000. Logga in med administratörslösenordet och välj bilder.
+För internetpublicering krävs server med beständig disk, HTTPS, HTTPS=1, stabil SECRET_KEY, starka lösenord, rate limiting för inloggning, backup och tillräcklig trafikbudget. Kör med waitress-serve --listen=127.0.0.1:8000 app:app bakom HTTPS-proxy. Dela inte adminlösenordet. Bilder sparas i data/. Mobilens webbläsare kan kräva att nedladdade bilder sparas manuellt till Bilder och kan blockera flera samtidiga nedladdningar. JPEG, PNG, WebP och TIFF stöds; inte HEIC. 
